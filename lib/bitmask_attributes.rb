@@ -51,4 +51,6 @@ module BitmaskAttributes
   end
 end
 
-ActiveRecord::Base.send :include, BitmaskAttributes
+ActiveSupport.on_load(:active_record) do
+  ActiveRecord::Base.send :include, BitmaskAttributes
+end
